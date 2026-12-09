@@ -50,6 +50,7 @@ class HW_PROXY
 	  operator T (     ) {return __getit__();}
 	T operator() (     ) {return __getit__();}
 	T operator++ (     ) {return __setit__(__getit__()  + 1);}
+	T operator-- (     ) {return __setit__(__getit__()  - 1);}
 	T operator+= (T   v) {return __setit__(__getit__()  + v);}
 	T operator-= (T   v) {return __setit__(__getit__()  - v);}
 	T operator*= (T   v) {return __setit__(__getit__()  * v);}
@@ -60,10 +61,16 @@ class HW_PROXY
 	T operator^= (T   v) {return __setit__(__getit__()  ^ v);}
 	T operator<<=(T   v) {return __setit__(__getit__() << v);}
 	T operator>>=(T   v) {return __setit__(__getit__() >> v);}
-	T operator++ (int v)
+	T operator++ (int)
 	{
 		T t = __getit__();
 		__setit__(t + 1);
+		return t;
+	}
+	T operator++ (int)
+	{
+		T t = __getit__();
+		__setit__(t - 1);
 		return t;
 	}
 };
