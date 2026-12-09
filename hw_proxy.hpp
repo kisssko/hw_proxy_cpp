@@ -67,7 +67,7 @@ class HW_PROXY
 		__setit__(t + 1);
 		return t;
 	}
-	T operator++ (int)
+	T operator-- (int)
 	{
 		T t = __getit__();
 		__setit__(t - 1);
